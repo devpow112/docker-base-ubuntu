@@ -1,4 +1,4 @@
-FROM ubuntu:noble-20261110
+FROM ubuntu:noble-20261214
 
 # set default input arguments
 ARG TARGETPLATFORM \
