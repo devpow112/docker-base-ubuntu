@@ -57,6 +57,20 @@ jobs:
           labels: |
             dependencies
             auto
+      - name: Hide outdated packages pull request comments
+        uses: int128/hide-comment-action@v1
+        with:
+          starts-with: <!-- package-update-pr -->
+      - name: Link packages pull request
+        if: >
+          steps.changes.outputs.pull-request-operation == 'created' ||
+          steps.changes.outputs.pull-request-operation == 'updated'
+        uses: peter-evans/create-or-update-comment@v5
+        with:
+          issue-number: ${{github.event.pull_request.number}}
+          body: |
+            <!-- package-update-pr -->
+            Changes to packages were detected. Please see pull request [#${{steps.changes.outputs.pull-request-number}}](${{steps.changes.outputs.pull-request-url}}) for the updates.
       - name: Report status
         if: >
           steps.changes.outputs.pull-request-operation == 'created' ||
